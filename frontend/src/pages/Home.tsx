@@ -188,13 +188,13 @@ function HeroSection(): ReactElement {
       <div className="soft-grid pointer-events-none absolute -left-44 top-20 -z-10 h-[480px] w-[480px] rounded-full opacity-70" />
       <motion.div {...fadeUp} className="relative z-10 min-w-0 max-w-2xl">
         <div data-testid="hero-eyebrow" className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9e8dc] bg-white/70 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#2d6a4f] shadow-sm">
-          <Sparkles size={14} className="text-[#ffb703]" />Psicomotricidade infantil e juvenil
+          <Sparkles size={14} className="text-[#ffb703]" />Psicomotricidade a partir dos 3 anos
         </div>
         <h1 data-testid="hero-title" className="max-w-[680px] font-heading text-[length:clamp(1.9rem,8.5vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.065em] text-[#1e293b] sm:text-6xl lg:text-[4.65rem]">
           Desenvolvimento guiado por <span className="relative whitespace-nowrap text-[#2d6a4f]">ciência e movimento.<span className="scribble-line" /></span>
         </h1>
         <p data-testid="hero-description" className="mt-7 max-w-xl text-lg leading-relaxed text-[#64748b] sm:text-xl">
-          Psicomotricidade para crianças e adolescentes em Jundiaí e região. Avaliação e intervenção psicomotora para apoiar cada criança em seu desenvolvimento motor e emocional — com técnica, vínculo e respeito ao seu ritmo.
+          Psicomotricidade em Jundiaí e região, a partir dos 3 anos e sem limite de idade. Avaliação e intervenção psicomotora para apoiar o desenvolvimento motor e emocional — com técnica, vínculo e respeito ao ritmo de cada um.
         </p>
         <div data-testid="hero-actions" className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a data-testid="hero-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "group gap-2 rounded-full bg-[#2d6a4f] px-6 text-white shadow-[0_16px_30px_-16px_#2d6a4f] hover:bg-[#24583f]")}>
@@ -231,7 +231,7 @@ function TrustStrip(): ReactElement {
     <section data-testid="trust-strip" className="border-y border-[#dce8df] bg-[#f2f8f3]">
       <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#dce8df] px-5 sm:grid-cols-4 lg:px-10">
         <div data-testid="trust-stat-specialties" className="px-3 py-7 text-center sm:py-8">
-          <strong className="block font-heading text-3xl font-extrabold text-[#2d6a4f]">+7</strong>
+          <strong className="block font-heading text-3xl font-extrabold text-[#2d6a4f]">7</strong>
           <span data-testid="trust-stat-specialties-label" className="mt-1 block text-xs font-semibold text-[#64748b] sm:text-sm">pós-graduações</span>
         </div>
         <div data-testid="trust-stat-experience" className="border-y border-[#dce8df] px-3 py-7 text-center sm:border-y-0 sm:py-8">
@@ -267,7 +267,7 @@ function AboutSection(): ReactElement {
       <div className="lg:pl-8">
         <p data-testid="about-kicker" className="section-kicker">Sobre o profissional</p>
         <h2 data-testid="about-title" className="section-title mt-4">Um olhar técnico, humano e cheio de possibilidades.</h2>
-        <p data-testid="about-text-primary" className="mt-6 text-base leading-relaxed text-[#64748b] sm:text-lg">Sou <strong className="text-[#1e293b]">Vinicius Corrêa Tafarelo</strong>, professor de Educação Física e especialista em Psicomotricidade. Formado em 2010, atuo com psicomotricidade desde 2019, acompanhando crianças e adolescentes com técnica, cuidado e objetivos individualizados.</p>
+        <p data-testid="about-text-primary" className="mt-6 text-base leading-relaxed text-[#64748b] sm:text-lg">Sou <strong className="text-[#1e293b]">Vinicius Corrêa Tafarelo</strong>, professor de Educação Física e especialista em Psicomotricidade. Formado em 2010, atuo com psicomotricidade desde 2019, acompanhando pessoas a partir dos 3 anos com técnica, cuidado e objetivos individualizados.</p>
         <p data-testid="about-text-secondary" className="mt-4 text-base leading-relaxed text-[#64748b] sm:text-lg">Meu trabalho combina avaliação, intervenção psicomotora e atividades significativas para a criança se expressar, ganhar autonomia e avançar em cada objetivo definido.</p>
         <div data-testid="about-credentials-list" className="mt-8 grid gap-3 sm:grid-cols-2">
           <div data-testid="about-credential-registration" className="flex items-center gap-3 rounded-xl bg-[#f2f8f3] p-3 text-sm font-semibold text-[#2d6a4f]">
@@ -430,9 +430,9 @@ function TestimonialsSection(): ReactElement {
     <motion.section {...fadeUp} data-testid="testimonials-section" className="border-y border-[#dce8df] bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <p data-testid="testimonials-kicker" className="section-kicker">Histórias reais</p>
+          <p data-testid="testimonials-kicker" className="section-kicker">Nosso compromisso</p>
           <h2 data-testid="testimonials-title" className="section-title mt-4">Confiança construída em cada encontro.</h2>
-          <p data-testid="testimonials-description" className="mt-6 max-w-xl text-base leading-relaxed text-[#64748b] sm:text-lg">Os relatos das famílias serão publicados aqui somente com autorização. Enquanto isso, este espaço mostra o cuidado que guia cada atendimento.</p>
+          <p data-testid="testimonials-description" className="mt-6 max-w-xl text-base leading-relaxed text-[#64748b] sm:text-lg">Três princípios guiam cada atendimento, da primeira conversa ao acompanhamento.</p>
           <a data-testid="testimonials-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-[#2d6a4f] transition-colors duration-300 hover:text-[#e07a5f]">
             Quero conversar sobre o atendimento <ArrowUpRight size={17} />
           </a>
