@@ -130,6 +130,16 @@ const faqs = [
     answer:
       "Roupas confortáveis e disponibilidade para participar já são um ótimo começo. No contato inicial, combinamos os detalhes do espaço e do atendimento.",
   },
+  {
+    question: "O que é observado na avaliação psicomotora?",
+    answer:
+      "Na avaliação psicomotora observamos, de forma lúdica e estruturada, coordenação motora ampla e fina, equilíbrio, esquema corporal, lateralidade, tônus muscular, praxia e organização espaço-temporal. Ao final, realizamos uma devolutiva clara com a família e definimos o plano individual.",
+  },
+  {
+    question: "Onde acontecem os atendimentos em Jundiaí?",
+    answer:
+      "Os atendimentos são presenciais em Jundiaí (SP), com hora marcada previamente. Para preservar a privacidade das famílias e organizar a agenda, o endereço completo e as orientações de chegada são informados na confirmação pelo WhatsApp.",
+  },
 ];
 
 const testimonialProofPoints = [
@@ -138,15 +148,13 @@ const testimonialProofPoints = [
   "Comunicação clara para acompanhar cada pequena conquista",
 ];
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.18 },
-  transition: { duration: 0.6, ease: "easeOut" as const },
-};
-const heroImageTransition = { ...fadeUp.transition, delay: 0.12 };
 const specialtyHover = { y: -5 };
 const specialtyTransition = { duration: 0.25 };
+
+type GoogleReviewsState = {
+  rating: number;
+  total: number;
+};
 
 type ChecklistSectionProps = {
   checklistUrl: string;
@@ -157,6 +165,12 @@ type ChecklistSectionProps = {
 function SiteHeader(): ReactElement {
   return (
     <header data-testid="site-header" className="fixed inset-x-0 top-0 z-50 border-b border-[#dbe9df]/70 bg-[#fbfaf7]/85 backdrop-blur-xl">
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[#2d6a4f] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+      >
+        Pular para o conteúdo principal
+      </a>
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-10">
         <a href="#inicio" data-testid="brand-link" className="group flex items-center gap-2.5">
           <span data-testid="brand-mark" className="relative flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#2d6a4f] text-white shadow-[0_8px_18px_-10px_#2d6a4f] transition-transform duration-300 group-hover:-rotate-6">
@@ -182,19 +196,20 @@ function SiteHeader(): ReactElement {
   );
 }
 
-function HeroSection(): ReactElement {
+function HeroSection({ googleReviews }: { googleReviews: GoogleReviewsState }): ReactElement {
   return (
     <section id="inicio" data-testid="hero-section" className="relative isolate mx-auto grid min-h-[720px] max-w-7xl items-center gap-14 px-5 pb-20 pt-36 lg:grid-cols-[1.03fr_0.97fr] lg:px-10 lg:pb-28 lg:pt-44">
       <div className="soft-grid pointer-events-none absolute -left-44 top-20 -z-10 h-[480px] w-[480px] rounded-full opacity-70" />
-      <motion.div {...fadeUp} className="relative z-10 min-w-0 max-w-2xl">
+      <div className="relative z-10 min-w-0 max-w-2xl">
         <div data-testid="hero-eyebrow" className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9e8dc] bg-white/70 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#2d6a4f] shadow-sm">
           <Sparkles size={14} className="text-[#ffb703]" />Psicomotricidade a partir dos 3 anos
         </div>
-        <h1 data-testid="hero-title" className="max-w-[680px] font-heading text-[length:clamp(1.9rem,8.5vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.065em] text-[#1e293b] sm:text-6xl lg:text-[4.65rem]">
-          Desenvolvimento guiado por <span className="relative whitespace-nowrap text-[#2d6a4f]">ciência e movimento.<span className="scribble-line" /></span>
+        <h1 data-testid="hero-title" className="max-w-[680px] font-heading text-[length:clamp(1.9rem,7.5vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.055em] text-[#1e293b] sm:text-5xl lg:text-[4.15rem]">
+          Psicomotricidade em Jundiaí:{" "}
+          <span className="relative text-[#2d6a4f]">ciência e movimento.<span className="scribble-line" /></span>
         </h1>
         <p data-testid="hero-description" className="mt-7 max-w-xl text-lg leading-relaxed text-[#64748b] sm:text-xl">
-          Psicomotricidade em Jundiaí e região, a partir dos 3 anos e sem limite de idade. Avaliação e intervenção psicomotora para apoiar o desenvolvimento motor e emocional — com técnica, vínculo e respeito ao ritmo de cada um.
+          Avaliação e intervenção psicomotora em Jundiaí e região, a partir dos 3 anos e sem limite de idade. Desenvolvimento motor, emocional e acompanhamento individualizado em Neuropsicomotricidade e TEA.
         </p>
         <div data-testid="hero-actions" className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a data-testid="hero-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "group gap-2 rounded-full bg-[#2d6a4f] px-6 text-white shadow-[0_16px_30px_-16px_#2d6a4f] hover:bg-[#24583f]")}>
@@ -205,23 +220,42 @@ function HeroSection(): ReactElement {
             Conhecer o trabalho <ArrowDownRight size={16} className="transition-transform duration-300 group-hover:translate-y-1" />
           </a>
         </div>
-        <div data-testid="hero-credentials" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#dce8df] pt-5 text-xs font-semibold text-[#64748b]">
+        <div data-testid="hero-credentials" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#dce8df] pt-5 text-xs font-semibold text-[#64748b]">
           <span data-testid="hero-location"><MapPin size={14} className="mr-1 inline text-[#e07a5f]" /> Jundiaí e região</span>
           <span data-testid="hero-cref"><Check size={14} className="mr-1 inline text-[#52b788]" /> CREF 091220-G/SP</span>
+          <a
+            data-testid="hero-google-rating"
+            href={googleProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-bold text-[#2d6a4f] transition-colors hover:text-[#1e4e3a]"
+          >
+            <Star size={14} className="fill-[#ffb703] text-[#ffb703]" />
+            {googleReviews.rating.toFixed(1).replace(".", ",")} no Google ({googleReviews.total} avaliações)
+          </a>
         </div>
-      </motion.div>
-      <motion.div {...fadeUp} transition={heroImageTransition} className="relative mx-auto w-[88%] max-w-[430px] lg:ml-auto lg:mr-6">
+      </div>
+      <div className="relative mx-auto w-[88%] max-w-[430px] lg:ml-auto lg:mr-6">
         <div className="absolute -right-4 top-4 h-32 w-32 rounded-full bg-[#ffb703]/25 blur-2xl" />
         <div className="absolute -bottom-8 -left-8 h-44 w-44 rounded-full bg-[#52b788]/25 blur-3xl" />
         <div data-testid="hero-image-frame" className="relative aspect-square overflow-hidden rounded-[34px] rounded-bl-[76px] border-[8px] border-white bg-[#eaf4ed] shadow-[0_28px_60px_-32px_rgba(45,106,79,0.62)]">
-          <img data-testid="hero-image" src={heroImage} alt="Símbolo da Educação do Movimento" className="h-full w-full origin-top scale-[1.8] object-cover object-top" />
+          <img
+            data-testid="hero-image"
+            src={heroImage}
+            alt="EdMovimento — Psicomotricidade em Jundiaí"
+            width={875}
+            height={413}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full origin-top scale-[1.8] object-cover object-top"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1e4e3a]/35 via-transparent to-transparent" />
         </div>
         <div data-testid="hero-floating-note" className="float-slow absolute -bottom-5 left-2 flex max-w-[215px] items-center gap-3 rounded-2xl border border-white/90 bg-white/90 px-4 py-3 shadow-[0_18px_40px_-20px_rgba(30,41,59,0.5)] backdrop-blur-md sm:-left-6">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff0df] text-[#e07a5f]"><HeartHandshake size={20} /></span>
           <p data-testid="hero-floating-note-text" className="text-xs font-bold leading-snug text-[#1e293b]">Cada conquista começa com um acompanhamento individualizado.</p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -253,11 +287,20 @@ function TrustStrip(): ReactElement {
 
 function AboutSection(): ReactElement {
   return (
-    <motion.section {...fadeUp} id="sobre" data-testid="about-section" className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-[0.85fr_1.15fr] lg:px-10 lg:py-32">
+    <section id="sobre" data-testid="about-section" className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-[0.85fr_1.15fr] lg:px-10 lg:py-32">
       <div data-testid="about-image-frame" className="relative mx-auto w-full max-w-[470px]">
         <div className="absolute -left-5 -top-5 h-28 w-28 rounded-full border-2 border-dashed border-[#ffb703]" />
         <div className="relative overflow-hidden rounded-[34px] rounded-tr-[100px] bg-[#eef5ef] p-3 shadow-[0_25px_55px_-30px_rgba(45,106,79,0.65)]">
-          <img data-testid="about-image" src={aboutImage} alt="Retrato do profissional responsável pela EdMovimento" className="h-[500px] w-full rounded-[27px] object-cover" />
+          <img
+            data-testid="about-image"
+            src={aboutImage}
+            alt="Vinicius Corrêa Tafarelo, especialista em Psicomotricidade em Jundiaí — EdMovimento"
+            width={350}
+            height={386}
+            loading="lazy"
+            decoding="async"
+            className="h-[500px] w-full rounded-[27px] object-cover"
+          />
         </div>
         <div data-testid="about-quote-card" className="absolute -bottom-7 -right-3 max-w-[250px] rounded-2xl border border-white bg-white p-4 shadow-[0_20px_40px_-22px_rgba(30,41,59,0.55)] sm:-right-8">
           <Quote size={22} className="mb-2 text-[#ffb703]" />
@@ -266,9 +309,9 @@ function AboutSection(): ReactElement {
       </div>
       <div className="lg:pl-8">
         <p data-testid="about-kicker" className="section-kicker">Sobre o profissional</p>
-        <h2 data-testid="about-title" className="section-title mt-4">Um olhar técnico, humano e cheio de possibilidades.</h2>
-        <p data-testid="about-text-primary" className="mt-6 text-base leading-relaxed text-[#64748b] sm:text-lg">Sou <strong className="text-[#1e293b]">Vinicius Corrêa Tafarelo</strong>, professor de Educação Física e especialista em Psicomotricidade. Formado em 2010, atuo com psicomotricidade desde 2019, acompanhando pessoas a partir dos 3 anos com técnica, cuidado e objetivos individualizados.</p>
-        <p data-testid="about-text-secondary" className="mt-4 text-base leading-relaxed text-[#64748b] sm:text-lg">Meu trabalho combina avaliação, intervenção psicomotora e atividades significativas para a criança se expressar, ganhar autonomia e avançar em cada objetivo definido.</p>
+        <h2 data-testid="about-title" className="section-title mt-4">Vinicius Corrêa Tafarelo — Especialista em Psicomotricidade em Jundiaí.</h2>
+        <p data-testid="about-text-primary" className="mt-6 text-base leading-relaxed text-[#64748b] sm:text-lg">Sou <strong className="text-[#1e293b]">Vinicius Corrêa Tafarelo</strong>, professor de Educação Física formado pela ESEFJ (2010) e especialista em Psicomotricidade (CREF 091220-G/SP). Atuo com psicomotricidade desde 2019 em Jundiaí e região, acompanhando crianças, adolescentes e adultos a partir dos 3 anos com técnica, cuidado e objetivos individualizados.</p>
+        <p data-testid="about-text-secondary" className="mt-4 text-base leading-relaxed text-[#64748b] sm:text-lg">Meu trabalho combina avaliação psicomotora, intervenção clínica e atividades lúdicas estruturadas para apoiar o desenvolvimento motor amplo e fino, a autonomia e a regulação emocional — incluindo acompanhamento especializado em Neuropsicomotricidade, TEA (autismo), ABA, TDC/praxia e inclusão.</p>
         <div data-testid="about-credentials-list" className="mt-8 grid gap-3 sm:grid-cols-2">
           <div data-testid="about-credential-registration" className="flex items-center gap-3 rounded-xl bg-[#f2f8f3] p-3 text-sm font-semibold text-[#2d6a4f]">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#52b788]"><Check size={16} /></span> CREF 091220-G/SP
@@ -278,18 +321,18 @@ function AboutSection(): ReactElement {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
 function SpecialtiesSection(): ReactElement {
   return (
-    <motion.section {...fadeUp} id="especialidades" data-testid="specialties-section" className="bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-32">
+    <section id="especialidades" data-testid="specialties-section" className="bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p data-testid="specialties-kicker" className="section-kicker">Formação que acolhe</p>
-            <h2 data-testid="specialties-title" className="section-title mt-4">Conhecimento para cuidar de cada detalhe.</h2>
+            <h2 data-testid="specialties-title" className="section-title mt-4">Especializações em Psicomotricidade, Neuropsicomotricidade e TEA.</h2>
           </div>
           <p data-testid="specialties-description" className="max-w-sm text-base leading-relaxed text-[#64748b]">Uma base sólida para transformar movimento em desenvolvimento, com responsabilidade e sensibilidade.</p>
         </div>
@@ -311,17 +354,17 @@ function SpecialtiesSection(): ReactElement {
           <article data-testid="specialty-mentoring-card" className="relative overflow-hidden rounded-[26px] bg-[#2d6a4f] p-6 text-white shadow-[0_18px_35px_-24px_rgba(45,106,79,0.8)] lg:col-span-2">
             <Sparkles size={20} className="text-[#ffcf53]" />
             <h3 data-testid="specialty-mentoring-title" className="mt-10 max-w-[210px] font-heading text-xl font-bold leading-tight tracking-[-0.03em]">E muito mais prática para a vida real.</h3>
-            <p data-testid="specialty-mentoring-text" className="mt-3 text-sm leading-relaxed text-white/75">Mentoria, estimulação precoce, praxia, inclusão e aprendizagem motora.</p>
+            <p data-testid="specialty-mentoring-text" className="mt-3 text-sm leading-relaxed text-white/75">Mentoria, estimulação precoce, TDC e praxia, comunicação alternativa, inclusão e aprendizagem motora.</p>
           </article>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
 function ApproachSection(): ReactElement {
   return (
-    <motion.section {...fadeUp} id="abordagem" data-testid="approach-section" className="mx-auto max-w-7xl px-5 py-24 lg:px-10 lg:py-32">
+    <section id="abordagem" data-testid="approach-section" className="mx-auto max-w-7xl px-5 py-24 lg:px-10 lg:py-32">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <p data-testid="approach-kicker" className="section-kicker">A abordagem</p>
@@ -345,7 +388,7 @@ function ApproachSection(): ReactElement {
           ))}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -357,7 +400,7 @@ function EvaluationCard(): ReactElement {
         <span data-testid="clinical-evaluation-label" className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">01 · 02 · 03</span>
       </div>
       <h3 data-testid="clinical-evaluation-title" className="mt-8 font-heading text-2xl font-bold tracking-[-0.04em]">Avaliação e devolutiva</h3>
-      <p data-testid="clinical-evaluation-description" className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">Um processo de escuta, observação e análise para compreender habilidades, desafios e prioridades do desenvolvimento psicomotor.</p>
+      <p data-testid="clinical-evaluation-description" className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">Um processo de escuta, observação e análise técnica para mapear coordenação motora ampla e fina, equilíbrio, tônus, esquema corporal, lateralidade, praxia e organização espaço-temporal, definindo prioridades do desenvolvimento psicomotor.</p>
       <div data-testid="clinical-evaluation-steps" className="mt-7 grid gap-3 sm:grid-cols-3">
         <div data-testid="clinical-step-1" className="rounded-2xl border border-white/10 bg-white/5 p-4">
           <span data-testid="clinical-step-1-number" className="font-mono text-xs font-bold text-[#ffcf53]">01</span>
@@ -406,11 +449,11 @@ function FamilyGuidanceCard(): ReactElement {
 
 function ClinicalSection(): ReactElement {
   return (
-    <motion.section {...fadeUp} id="psicomotricidade" data-testid="clinical-section" className="bg-[#1e4e3a] px-5 py-24 text-white lg:px-10 lg:py-32">
+    <section id="psicomotricidade" data-testid="clinical-section" className="bg-[#1e4e3a] px-5 py-24 text-white lg:px-10 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <p data-testid="clinical-kicker" className="text-xs font-bold uppercase tracking-[0.2em] text-[#a9dfb8]">Psicomotricidade clínica</p>
-          <h2 data-testid="clinical-title" className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-0.06em] sm:text-5xl">Um acompanhamento técnico, construído para cada criança.</h2>
+          <h2 data-testid="clinical-title" className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-0.06em] sm:text-5xl">Como funciona a Avaliação e Intervenção Psicomotora.</h2>
           <p data-testid="clinical-description" className="mt-6 max-w-2xl text-base leading-relaxed text-white/72 sm:text-lg">A clínica começa pela compreensão do desenvolvimento. A partir da avaliação, definimos objetivos e organizamos uma intervenção individualizada, acompanhada de perto com a família.</p>
         </div>
         <div data-testid="clinical-process-grid" className="mt-12 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
@@ -421,13 +464,13 @@ function ClinicalSection(): ReactElement {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
 function TestimonialsSection(): ReactElement {
   return (
-    <motion.section {...fadeUp} data-testid="testimonials-section" className="border-y border-[#dce8df] bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-28">
+    <section data-testid="testimonials-section" className="border-y border-[#dce8df] bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <p data-testid="testimonials-kicker" className="section-kicker">Nosso compromisso</p>
@@ -447,13 +490,13 @@ function TestimonialsSection(): ReactElement {
           ))}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
 function ChecklistSection({ checklistUrl, selectedSigns, onToggle }: ChecklistSectionProps): ReactElement {
   return (
-    <motion.section {...fadeUp} data-testid="checklist-section" className="mx-5 mb-24 overflow-hidden rounded-[34px] bg-[#fff0df] lg:mx-auto lg:max-w-7xl">
+    <section data-testid="checklist-section" className="mx-5 mb-24 overflow-hidden rounded-[34px] bg-[#fff0df] lg:mx-auto lg:max-w-7xl">
       <div className="grid gap-12 px-6 py-12 sm:px-12 lg:grid-cols-[0.9fr_1.1fr] lg:px-16 lg:py-16">
         <div>
           <div data-testid="checklist-icon" className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#e07a5f] shadow-sm"><Target size={26} /></div>
@@ -494,16 +537,16 @@ function ChecklistSection({ checklistUrl, selectedSigns, onToggle }: ChecklistSe
           </p>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
 function FaqSection(): ReactElement {
   return (
-    <motion.section {...fadeUp} id="duvidas" data-testid="faq-section" className="mx-auto max-w-4xl px-5 pb-24 lg:pb-32">
+    <section id="duvidas" data-testid="faq-section" className="mx-auto max-w-4xl px-5 pb-24 lg:pb-32">
       <div className="text-center">
         <p data-testid="faq-kicker" className="section-kicker">Para as famílias</p>
-        <h2 data-testid="faq-title" className="section-title mt-4">Perguntas que aparecem por aqui.</h2>
+        <h2 data-testid="faq-title" className="section-title mt-4">Dúvidas frequentes sobre Psicomotricidade em Jundiaí.</h2>
         <p data-testid="faq-description" className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#64748b]">Se a sua dúvida não estiver aqui, será um prazer conversar com você.</p>
       </div>
       <div data-testid="faq-list" className="mt-10 divide-y divide-[#e1ebe3] border-y border-[#e1ebe3]">
@@ -517,29 +560,13 @@ function FaqSection(): ReactElement {
           </details>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }
 
-function ContactSection(): ReactElement {
-  const [googleReviews, setGoogleReviews] = useState({ rating: 5.0, total: 78 });
-
-  useEffect(() => {
-    fetch("/api/reviews")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && typeof data.total === "number") {
-          setGoogleReviews({
-            rating: data.rating ?? 5.0,
-            total: data.total,
-          });
-        }
-      })
-      .catch((err) => console.error("Erro ao carregar avaliações do Google:", err));
-  }, []);
-
+function ContactSection({ googleReviews }: { googleReviews: GoogleReviewsState }): ReactElement {
   return (
-    <motion.section {...fadeUp} id="contato" data-testid="contact-section" className="relative overflow-hidden bg-[#2d6a4f] px-5 py-20 text-white lg:px-10 lg:py-24">
+    <section id="contato" data-testid="contact-section" className="relative overflow-hidden bg-[#2d6a4f] px-5 py-20 text-white lg:px-10 lg:py-24">
       <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full border-[44px] border-white/10" />
       <div className="absolute -bottom-28 left-1/4 h-64 w-64 rounded-full bg-[#52b788]/25 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -553,7 +580,7 @@ function ContactSection(): ReactElement {
             <MapPin className="mt-0.5 shrink-0 text-[#ffcf53]" size={20} />
             <div>
               <p data-testid="contact-location-label" className="text-xs font-bold uppercase tracking-[0.14em] text-white/55">Atendimento</p>
-              <p data-testid="contact-location-value" className="mt-1 font-semibold">Jundiaí e região</p>
+              <p data-testid="contact-location-value" className="mt-1 font-semibold">Presencial com hora marcada · Jundiaí e região</p>
             </div>
           </div>
           <div data-testid="contact-google-profile" className="flex gap-3 border-b border-white/15 py-5">
@@ -572,14 +599,14 @@ function ContactSection(): ReactElement {
             <Compass className="mt-0.5 shrink-0 text-[#a9dfb8]" size={20} />
             <div>
               <p data-testid="contact-directions-label" className="text-xs font-bold uppercase tracking-[0.14em] text-white/55">Orientações</p>
-              <p data-testid="contact-directions-value" className="mt-1 text-sm leading-relaxed text-white/75">Confirme pelo WhatsApp o local disponível e as orientações antes de vir.</p>
+              <p data-testid="contact-directions-value" className="mt-1 text-sm leading-relaxed text-white/75">O endereço completo em Jundiaí e as orientações de chegada são informados na confirmação pelo WhatsApp.</p>
             </div>
           </div>
           <div data-testid="contact-phone" className="flex gap-3 py-5">
             <MessageCircle className="mt-0.5 shrink-0 text-[#6bea91]" size={20} />
             <div>
-              <p data-testid="contact-phone-label" className="text-xs font-bold uppercase tracking-[0.14em] text-white/55">WhatsApp</p>
-              <p data-testid="contact-phone-value" className="mt-1 font-semibold">{whatsappDisplayPhone}</p>
+              <p data-testid="contact-phone-label" className="text-xs font-bold uppercase tracking-[0.14em] text-white/55">WhatsApp e Telefone</p>
+              <a data-testid="contact-phone-value" href="tel:+5511995415005" className="mt-1 inline-block font-semibold underline-offset-4 hover:underline">{whatsappDisplayPhone}</a>
             </div>
           </div>
           <a data-testid="contact-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "w-full gap-2 rounded-full bg-[#25d366] text-[#0c3b25] hover:bg-[#6bea91]")}>
@@ -587,7 +614,7 @@ function ContactSection(): ReactElement {
           </a>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -639,10 +666,26 @@ function FloatingWhatsapp(): ReactElement | null {
 
 export default function Home(): ReactElement {
   const [selectedSigns, setSelectedSigns] = useState<string[]>([]);
+  const [googleReviews, setGoogleReviews] = useState<GoogleReviewsState>({ rating: 5.0, total: 78 });
+
+  useEffect(() => {
+    fetch("/api/reviews")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && typeof data.total === "number") {
+          setGoogleReviews({
+            rating: data.rating ?? 5.0,
+            total: data.total,
+          });
+        }
+      })
+      .catch((err) => console.error("Erro ao carregar avaliações do Google:", err));
+  }, []);
+
   const checklistUrl = useMemo(() => selectedSigns.length === 0
     ? whatsappUrl(DEFAULT_WHATSAPP_MESSAGE)
     : whatsappUrl(`Olá! Gostaria de conversar sobre alguns sinais no desenvolvimento do meu filho(a): ${selectedSigns.join(", ")}.`),
-  [selectedSigns, DEFAULT_WHATSAPP_MESSAGE, whatsappUrl]);
+  [selectedSigns]);
 
   const toggleSign = (sign: string): void => {
     setSelectedSigns((current) => current.includes(sign)
@@ -653,8 +696,8 @@ export default function Home(): ReactElement {
   return (
     <div className="min-h-screen overflow-hidden bg-[#fbfaf7] text-[#1e293b]">
       <SiteHeader />
-      <main>
-        <HeroSection />
+      <main id="conteudo-principal">
+        <HeroSection googleReviews={googleReviews} />
         <TrustStrip />
         <AboutSection />
         <SpecialtiesSection />
@@ -663,7 +706,7 @@ export default function Home(): ReactElement {
         <TestimonialsSection />
         <ChecklistSection checklistUrl={checklistUrl} selectedSigns={selectedSigns} onToggle={toggleSign} />
         <FaqSection />
-        <ContactSection />
+        <ContactSection googleReviews={googleReviews} />
       </main>
       <SiteFooter />
       <FloatingWhatsapp />

@@ -21,6 +21,18 @@
       }
       header { background: #2d6a4f; color: #fff; padding: 20px 20px; }
       header a { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 12px;
+        background: #1e4e3a;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .skip-link:focus { left: 12px; z-index: 50; }
       main { max-width: 760px; margin: 0 auto; padding: 36px 20px 64px; }
       h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 6px; color: #1e4e3a; }
       h2 { font-size: 1.15rem; margin: 34px 0 8px; color: #1e4e3a; }
@@ -39,8 +51,9 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
     <header><a href="/">EdMovimento</a></header>
-    <main>
+    <main id="conteudo-principal">
       <h1>Política de Privacidade</h1>
       <p class="updated">Última atualização: outubro de 2026</p>
 
