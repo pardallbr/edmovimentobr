@@ -151,9 +151,17 @@ const testimonialProofPoints = [
 const specialtyHover = { y: -5 };
 const specialtyTransition = { duration: 0.25 };
 
+type GoogleReviewItem = {
+  author: string;
+  rating: number;
+  text: string;
+  relativeTime?: string;
+};
+
 type GoogleReviewsState = {
   rating: number;
   total: number;
+  reviews: GoogleReviewItem[];
 };
 
 type ChecklistSectionProps = {
@@ -468,26 +476,61 @@ function ClinicalSection(): ReactElement {
   );
 }
 
-function TestimonialsSection(): ReactElement {
+function TestimonialsSection({ googleReviews }: { googleReviews: GoogleReviewsState }): ReactElement {
+  const realReviews = googleReviews.reviews.slice(0, 3);
+  const hasRealReviews = realReviews.length > 0;
+
   return (
     <section data-testid="testimonials-section" className="border-y border-[#dce8df] bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
         <div>
-          <p data-testid="testimonials-kicker" className="section-kicker">Nosso compromisso</p>
+          <p data-testid="testimonials-kicker" className="section-kicker">
+            {hasRealReviews ? "Avaliações reais no Google" : "Nosso compromisso"}
+          </p>
           <h2 data-testid="testimonials-title" className="section-title mt-4">Confiança construída em cada encontro.</h2>
-          <p data-testid="testimonials-description" className="mt-6 max-w-xl text-base leading-relaxed text-[#64748b] sm:text-lg">Três princípios guiam cada atendimento, da primeira conversa ao acompanhamento.</p>
-          <a data-testid="testimonials-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-[#2d6a4f] transition-colors duration-300 hover:text-[#e07a5f]">
-            Quero conversar sobre o atendimento <ArrowUpRight size={17} />
-          </a>
+          <p data-testid="testimonials-description" className="mt-6 max-w-xl text-base leading-relaxed text-[#64748b] sm:text-lg">
+            {hasRealReviews
+              ? `Nota ${googleReviews.rating.toFixed(1).replace(".", ",")} de 5 com ${googleReviews.total} avaliações verificadas de famílias atendidas em Jundiaí e região.`
+              : "Três princípios guiam cada atendimento, da primeira conversa ao acompanhamento."}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a data-testid="testimonials-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-extrabold text-[#2d6a4f] transition-colors duration-300 hover:text-[#e07a5f]">
+              Quero conversar sobre o atendimento <ArrowUpRight size={17} />
+            </a>
+            <a data-testid="testimonials-google-link" href={googleProfileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#64748b] underline underline-offset-4 transition-colors duration-300 hover:text-[#2d6a4f]">
+              Ver todas as {googleReviews.total} avaliações no Google <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <div data-testid="testimonials-content" className="grid gap-3 sm:grid-cols-3 lg:gap-4">
-          {testimonialProofPoints.map((point, index) => (
-            <div data-testid={`testimonial-proof-${index}`} key={point} className="flex min-h-[260px] flex-col rounded-[24px] border border-white bg-white p-5 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.6)]">
-              <Quote size={22} className="shrink-0 text-[#ffb703]" />
-              <p data-testid={`testimonial-proof-text-${index}`} className="mt-7 font-heading text-base font-bold leading-snug text-[#2d6a4f]">{point}</p>
-              <span data-testid={`testimonial-proof-label-${index}`} className="mt-auto pt-6 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#94a99a]">Princípio EdMovimento</span>
-            </div>
-          ))}
+          {hasRealReviews ? (
+            realReviews.map((review, index) => (
+              <article data-testid={`testimonial-review-${index}`} key={`${review.author}-${index}`} className="flex min-h-[260px] flex-col rounded-[24px] border border-white bg-white p-5 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.6)]">
+                <div className="flex items-center gap-0.5 text-[#ffb703]" aria-label={`Avaliação ${review.rating} de 5 estrelas`}>
+                  {Array.from({ length: Math.min(5, Math.max(1, review.rating)) }).map((_, starIndex) => (
+                    <Star key={starIndex} size={15} className="fill-[#ffb703] text-[#ffb703]" />
+                  ))}
+                </div>
+                <p data-testid={`testimonial-review-text-${index}`} className="mt-4 line-clamp-6 text-sm leading-relaxed text-[#334155]">
+                  “{review.text}”
+                </p>
+                <div className="mt-auto border-t border-[#eef5ef] pt-4">
+                  <p data-testid={`testimonial-review-author-${index}`} className="font-heading text-sm font-bold text-[#2d6a4f]">{review.author}</p>
+                  <p className="mt-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#94a99a]">
+                    {review.relativeTime ? `Google · ${review.relativeTime}` : "Avaliação no Google"}
+                  </p>
+                </div>
+              </article>
+            ))
+          ) : (
+            testimonialProofPoints.map((point, index) => (
+              <div data-testid={`testimonial-proof-${index}`} key={point} className="flex min-h-[260px] flex-col rounded-[24px] border border-white bg-white p-5 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.6)]">
+                <Quote size={22} className="shrink-0 text-[#ffb703]" />
+                <p data-testid={`testimonial-proof-text-${index}`} className="mt-7 font-heading text-base font-bold leading-snug text-[#2d6a4f]">{point}</p>
+                <span data-testid={`testimonial-proof-label-${index}`} className="mt-auto pt-6 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#94a99a]">Princípio EdMovimento</span>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </section>
@@ -666,16 +709,31 @@ function FloatingWhatsapp(): ReactElement | null {
 
 export default function Home(): ReactElement {
   const [selectedSigns, setSelectedSigns] = useState<string[]>([]);
-  const [googleReviews, setGoogleReviews] = useState<GoogleReviewsState>({ rating: 5.0, total: 78 });
+  const [googleReviews, setGoogleReviews] = useState<GoogleReviewsState>({
+    rating: 5.0,
+    total: 78,
+    reviews: [],
+  });
 
   useEffect(() => {
     fetch("/api/reviews")
       .then((res) => res.json())
       .then((data) => {
         if (data && typeof data.total === "number") {
+          const validReviews: GoogleReviewItem[] = Array.isArray(data.reviews)
+            ? data.reviews.filter(
+                (item: unknown): item is GoogleReviewItem =>
+                  typeof item === "object" &&
+                  item !== null &&
+                  typeof (item as GoogleReviewItem).author === "string" &&
+                  typeof (item as GoogleReviewItem).text === "string" &&
+                  (item as GoogleReviewItem).text.trim().length > 0,
+              )
+            : [];
           setGoogleReviews({
             rating: data.rating ?? 5.0,
             total: data.total,
+            reviews: validReviews,
           });
         }
       })
@@ -703,7 +761,7 @@ export default function Home(): ReactElement {
         <SpecialtiesSection />
         <ApproachSection />
         <ClinicalSection />
-        <TestimonialsSection />
+        <TestimonialsSection googleReviews={googleReviews} />
         <ChecklistSection checklistUrl={checklistUrl} selectedSigns={selectedSigns} onToggle={toggleSign} />
         <FaqSection />
         <ContactSection googleReviews={googleReviews} />
