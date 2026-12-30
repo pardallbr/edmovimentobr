@@ -24,7 +24,7 @@ def get_google_reviews(response: Response):
     place_id = os.environ.get("GOOGLE_PLACE_ID")
 
     if not api_key or not place_id:
-        return {"rating": 5.0, "total": 78, "reviews": []}
+        return {"rating": 5.0, "total": 79, "reviews": []}
 
     url = (
         f"https://maps.googleapis.com/maps/api/place/details/json"
@@ -56,13 +56,13 @@ def get_google_reviews(response: Response):
                         })
                 return {
                     "rating": result.get("rating", 5.0),
-                    "total": result.get("user_ratings_total", 78),
+                    "total": result.get("user_ratings_total", 79),
                     "reviews": reviews[:5],
                 }
     except Exception as exc:
         logging.error(f"Erro ao consultar Google Places: {exc}")
 
-    return {"rating": 5.0, "total": 78, "reviews": []}
+    return {"rating": 5.0, "total": 79, "reviews": []}
 
 app.add_middleware(
     CORSMiddleware,

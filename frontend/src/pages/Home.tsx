@@ -142,10 +142,22 @@ const faqs = [
   },
 ];
 
-const testimonialProofPoints = [
-  "Escuta atenta para a história de cada criança",
-  "Atividades pensadas para a rotina e os objetivos da família",
-  "Comunicação clara para acompanhar cada pequena conquista",
+const curatedGoogleReviews: GoogleReviewItem[] = [
+  {
+    author: "Fábio Pilon",
+    rating: 5,
+    text: "Meu filho faz aulas de psicomotricidade e estamos extremamente satisfeitos! O professor é um profissional excepcional, muito atencioso, dedicado e, acima de tudo, sabe lidar com crianças de uma maneira incrível. As atividades são muito bem conduzidas, sempre respeitando o ritmo de cada criança e estimulando o desenvolvimento motor, a coordenação e a confiança de forma leve, divertida e acolhedora.",
+  },
+  {
+    author: "Sabrina Herrschaft",
+    rating: 5,
+    text: "Com certeza o melhor profissional que já conheci, extremamente comprometido e dedicado. Trabalha com amor e isso reflete nos resultados. É notável a evolução minha filha teve na parte de coordenação e equilíbrio. Só temos que agradecer e indicamos de olhos fechados!",
+  },
+  {
+    author: "Helga Ribeiro Guimaraes Netto",
+    rating: 5,
+    text: "O meu filho desenvolveu muito depois que iniciou as atividades com o Tio Pardal. A fala melhorou, a parte motora melhorou e o planejamento motor também vimos grande melhora. Vinícius é alegre, carismático e competente no que faz. Os atendimentos sempre são divertidos e criativos! Só tenho a agradecer.",
+  },
 ];
 
 const specialtyHover = { y: -5 };
@@ -478,20 +490,17 @@ function ClinicalSection(): ReactElement {
 
 function TestimonialsSection({ googleReviews }: { googleReviews: GoogleReviewsState }): ReactElement {
   const realReviews = googleReviews.reviews.slice(0, 3);
-  const hasRealReviews = realReviews.length > 0;
 
   return (
     <section data-testid="testimonials-section" className="border-y border-[#dce8df] bg-[#f2f8f3] px-5 py-24 lg:px-10 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
         <div>
           <p data-testid="testimonials-kicker" className="section-kicker">
-            {hasRealReviews ? "Avaliações reais no Google" : "Nosso compromisso"}
+            Avaliações reais no Google
           </p>
           <h2 data-testid="testimonials-title" className="section-title mt-4">Confiança construída em cada encontro.</h2>
           <p data-testid="testimonials-description" className="mt-6 max-w-xl text-base leading-relaxed text-[#64748b] sm:text-lg">
-            {hasRealReviews
-              ? `Nota ${googleReviews.rating.toFixed(1).replace(".", ",")} de 5 com ${googleReviews.total} avaliações verificadas de famílias atendidas em Jundiaí e região.`
-              : "Três princípios guiam cada atendimento, da primeira conversa ao acompanhamento."}
+            {`Nota ${googleReviews.rating.toFixed(1).replace(".", ",")} de 5 com ${googleReviews.total} avaliações verificadas de famílias atendidas em Jundiaí e região.`}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a data-testid="testimonials-whatsapp-button" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-extrabold text-[#2d6a4f] transition-colors duration-300 hover:text-[#e07a5f]">
@@ -503,34 +512,24 @@ function TestimonialsSection({ googleReviews }: { googleReviews: GoogleReviewsSt
           </div>
         </div>
         <div data-testid="testimonials-content" className="grid gap-3 sm:grid-cols-3 lg:gap-4">
-          {hasRealReviews ? (
-            realReviews.map((review, index) => (
-              <article data-testid={`testimonial-review-${index}`} key={`${review.author}-${index}`} className="flex min-h-[260px] flex-col rounded-[24px] border border-white bg-white p-5 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.6)]">
-                <div className="flex items-center gap-0.5 text-[#ffb703]" aria-label={`Avaliação ${review.rating} de 5 estrelas`}>
-                  {Array.from({ length: Math.min(5, Math.max(1, review.rating)) }).map((_, starIndex) => (
-                    <Star key={starIndex} size={15} className="fill-[#ffb703] text-[#ffb703]" />
-                  ))}
-                </div>
-                <p data-testid={`testimonial-review-text-${index}`} className="mt-4 line-clamp-6 text-sm leading-relaxed text-[#334155]">
-                  “{review.text}”
-                </p>
-                <div className="mt-auto border-t border-[#eef5ef] pt-4">
-                  <p data-testid={`testimonial-review-author-${index}`} className="font-heading text-sm font-bold text-[#2d6a4f]">{review.author}</p>
-                  <p className="mt-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#94a99a]">
-                    {review.relativeTime ? `Google · ${review.relativeTime}` : "Avaliação no Google"}
-                  </p>
-                </div>
-              </article>
-            ))
-          ) : (
-            testimonialProofPoints.map((point, index) => (
-              <div data-testid={`testimonial-proof-${index}`} key={point} className="flex min-h-[260px] flex-col rounded-[24px] border border-white bg-white p-5 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.6)]">
-                <Quote size={22} className="shrink-0 text-[#ffb703]" />
-                <p data-testid={`testimonial-proof-text-${index}`} className="mt-7 font-heading text-base font-bold leading-snug text-[#2d6a4f]">{point}</p>
-                <span data-testid={`testimonial-proof-label-${index}`} className="mt-auto pt-6 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#94a99a]">Princípio EdMovimento</span>
+          {realReviews.map((review, index) => (
+            <article data-testid={`testimonial-review-${index}`} key={`${review.author}-${index}`} className="flex min-h-[260px] flex-col rounded-[24px] border border-white bg-white p-5 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.6)]">
+              <div className="flex items-center gap-0.5 text-[#ffb703]" aria-label={`Avaliação ${review.rating} de 5 estrelas`}>
+                {Array.from({ length: Math.min(5, Math.max(1, review.rating)) }).map((_, starIndex) => (
+                  <Star key={starIndex} size={15} className="fill-[#ffb703] text-[#ffb703]" />
+                ))}
               </div>
-            ))
-          )}
+              <p data-testid={`testimonial-review-text-${index}`} className="mt-4 text-sm leading-relaxed text-[#334155]">
+                “{review.text}”
+              </p>
+              <div className="mt-auto border-t border-[#eef5ef] pt-4">
+                <p data-testid={`testimonial-review-author-${index}`} className="font-heading text-sm font-bold text-[#2d6a4f]">{review.author}</p>
+                <p className="mt-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#94a99a]">
+                  {review.relativeTime ? `Google · ${review.relativeTime}` : "Avaliação verificada no Google"}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -711,8 +710,8 @@ export default function Home(): ReactElement {
   const [selectedSigns, setSelectedSigns] = useState<string[]>([]);
   const [googleReviews, setGoogleReviews] = useState<GoogleReviewsState>({
     rating: 5.0,
-    total: 78,
-    reviews: [],
+    total: 79,
+    reviews: curatedGoogleReviews,
   });
 
   useEffect(() => {
@@ -732,8 +731,8 @@ export default function Home(): ReactElement {
             : [];
           setGoogleReviews({
             rating: data.rating ?? 5.0,
-            total: data.total,
-            reviews: validReviews,
+            total: Math.max(data.total, 79),
+            reviews: validReviews.length > 0 ? validReviews : curatedGoogleReviews,
           });
         }
       })
