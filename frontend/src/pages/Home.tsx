@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
-import { motion } from "motion/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -149,9 +148,6 @@ const faqs = [
   },
 ];
 
-const specialtyHover = { y: -5 };
-const specialtyTransition = { duration: 0.25 };
-
 type ChecklistSectionProps = {
   checklistUrl: string;
   selectedSigns: readonly string[];
@@ -175,7 +171,7 @@ function SiteHeader(): ReactElement {
           </span>
           <span data-testid="brand-name" className="font-heading text-lg font-extrabold tracking-[-0.04em] text-[#2d6a4f]">EdMovimento</span>
         </a>
-        <nav data-testid="desktop-navigation" className="hidden items-center gap-7 text-sm font-semibold text-[#64748b] lg:flex">
+        <nav data-testid="desktop-navigation" aria-label="Navegação principal" className="hidden items-center gap-7 text-sm font-semibold text-[#64748b] lg:flex">
           <a data-testid="nav-about-link" href="#sobre" className="nav-link">Sobre</a>
           <a data-testid="nav-specialties-link" href="#especialidades" className="nav-link">Especialidades</a>
           <a data-testid="nav-approach-link" href="#abordagem" className="nav-link">Abordagem</a>
@@ -334,12 +330,10 @@ function SpecialtiesSection(): ReactElement {
         </div>
         <div data-testid="specialties-grid" className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
           {specialties.map((specialty, index) => (
-            <motion.article
-              whileHover={specialtyHover}
-              transition={specialtyTransition}
+            <article
               key={specialty.number}
               data-testid={`specialty-card-${index}`}
-              className={cn("group relative overflow-hidden rounded-[26px] border border-white/80 p-6 shadow-[0_18px_35px_-28px_rgba(30,41,59,0.6)] lg:col-span-2", index === 0 && "lg:col-span-3", index === 3 && "lg:col-span-3", `card-${specialty.tone}`)}
+              className={cn("group relative overflow-hidden rounded-[26px] border border-white/80 p-6 shadow-[0_18px_35px_-28px_rgba(30,41,59,0.6)] transition-transform duration-200 hover:-translate-y-1.5 lg:col-span-2", index === 0 && "lg:col-span-3", index === 3 && "lg:col-span-3", `card-${specialty.tone}`)}
             >
               <span data-testid={`specialty-number-${index}`} className="font-mono text-xs font-bold tracking-[0.16em] opacity-60">{specialty.number}</span>
               <h3 data-testid={`specialty-title-${index}`} className="mt-12 max-w-[240px] font-heading text-xl font-bold leading-tight tracking-[-0.03em] text-[#1e293b]">{specialty.title}</h3>
@@ -353,7 +347,7 @@ function SpecialtiesSection(): ReactElement {
                 </a>
               ) : null}
               <CircleDot size={62} strokeWidth={1} className="absolute -bottom-5 -right-5 opacity-10 transition-transform duration-500 group-hover:rotate-45" />
-            </motion.article>
+            </article>
           ))}
           <article data-testid="specialty-mentoring-card" className="relative overflow-hidden rounded-[26px] bg-[#2d6a4f] p-6 text-white shadow-[0_18px_35px_-24px_rgba(45,106,79,0.8)] lg:col-span-2">
             <Sparkles size={20} className="text-[#ffcf53]" />

@@ -25,6 +25,13 @@ const BASE_BUSINESS_NODE = {
   image: "https://www.edmovimento.com/og-image.png",
   logo: "https://www.edmovimento.com/favicon.svg",
   telephone: "+55-11-99541-5005",
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+55-11-99541-5005",
+    contactType: "customer service",
+    availableLanguage: ["Portuguese"],
+    areaServed: "BR",
+  },
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -80,6 +87,14 @@ function buildServiceSeoBlock({
     "@context": "https://schema.org",
     "@graph": [
       BASE_BUSINESS_NODE,
+      {
+        "@type": "WebSite",
+        "@id": "https://www.edmovimento.com/#website",
+        url: "https://www.edmovimento.com/",
+        name: "EdMovimento",
+        inLanguage: "pt-BR",
+        publisher: { "@id": "https://www.edmovimento.com/#business" },
+      },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -249,7 +264,7 @@ const ROUTES = [
     outFile: path.join(distDir, "psicomotricidade-tdah-coordenacao-jundiai", "index.html"),
     seoHtml: buildServiceSeoBlock({
       url: "https://www.edmovimento.com/psicomotricidade-tdah-coordenacao-jundiai/",
-      title: "Psicomotricidade para TDAH e Coordenação Motora em Jundiaí",
+      title: "Psicomotricidade para TDAH e Coordenação | EdMovimento",
       description:
         "Psicomotricidade para TDAH, coordenação motora ampla e fina, TDC/praxia e dificuldades escolares em Jundiaí. Sessões de 50 min com hora marcada.",
       breadcrumbName: "Psicomotricidade para TDAH e Coordenação Motora em Jundiaí",
