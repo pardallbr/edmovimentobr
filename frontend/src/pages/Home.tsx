@@ -92,11 +92,11 @@ const inProgressSpecialties = [
   },
   {
     title: "Psicomotricidade e Desenvolvimento Humano",
-    detail: "Pós-graduação · Em andamento",
+    detail: "Pós-graduação · 630h · Em andamento",
   },
   {
     title: "EJA e Psicomotricidade",
-    detail: "Pós-graduação · Em andamento",
+    detail: "Pós-graduação · 720h · Em andamento",
   },
 ] as const;
 
