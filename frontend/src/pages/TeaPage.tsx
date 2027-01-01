@@ -90,7 +90,7 @@ const TEA_CREDENTIALS = [
   { label: "ABA aplicada ao Autismo", detail: "Pós-graduação · 780h" },
   { label: "Psicomotricidade Clínica, TGD e TEA", detail: "Pós-graduação · 720h" },
   { label: "Neuropsicomotricidade", detail: "Pós-graduação · 720h" },
-  { label: "Psicomotricidade e Educação Inclusiva", detail: "Pós-graduação · 720h" },
+  { label: "Psicomotricidade e Educação Inclusiva", detail: "Pós-graduação · 720h · Em andamento" },
 ] as const;
 
 export default function TeaPage(): ReactElement {
@@ -170,7 +170,7 @@ export default function TeaPage(): ReactElement {
               <strong className="text-[#1e293b]">ESEFJ (2010)</strong> e registrado no{" "}
               <strong className="text-[#1e293b]">CREF 091220-G/SP</strong>, Vinicius atua com
               psicomotricidade em Jundiaí desde 2019. A base acadêmica reúne{" "}
-              <strong className="text-[#1e293b]">7 pós-graduações</strong> e formações práticas em
+              <strong className="text-[#1e293b]">5 pós-graduações concluídas e 6 especializações em andamento</strong> e formações práticas em
               estimulação precoce, TDC e praxia, comunicação alternativa e aprendizagem motora.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm font-semibold text-[#334155]">

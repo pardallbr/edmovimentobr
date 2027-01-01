@@ -67,21 +67,36 @@ const specialties = [
   },
   {
     number: "05",
-    title: "Docência no Ensino Superior e Psicomotricidade",
-    detail: "Pós-graduação · 720h",
-    tone: "sage",
-  },
-  {
-    number: "06",
-    title: "Psicomotricidade e Educação Inclusiva",
-    detail: "Pós-graduação · 720h",
-    tone: "honey",
-  },
-    {
-    number: "07",
     title: "ABA aplicada ao autismo",
     detail: "Pós-graduação · 780h",
     tone: "lavender",
+  },
+] as const;
+
+const inProgressSpecialties = [
+  {
+    title: "Docência no Ensino Superior e Psicomotricidade",
+    detail: "Pós-graduação · 720h · Em andamento",
+  },
+  {
+    title: "Psicomotricidade e Educação Inclusiva",
+    detail: "Pós-graduação · 720h · Em andamento",
+  },
+  {
+    title: "Educação Infantil: Ludicidade e Psicomotricidade",
+    detail: "Pós-graduação · 800h · Em andamento",
+  },
+  {
+    title: "Psicomotricidade e Artes",
+    detail: "Pós-graduação · 800h · Em andamento",
+  },
+  {
+    title: "Psicomotricidade e Desenvolvimento Humano",
+    detail: "Pós-graduação · Em andamento",
+  },
+  {
+    title: "EJA e Psicomotricidade",
+    detail: "Pós-graduação · Em andamento",
   },
 ] as const;
 
@@ -257,8 +272,8 @@ function TrustStrip(): ReactElement {
     <section data-testid="trust-strip" className="border-y border-[#dce8df] bg-[#f2f8f3]">
       <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#dce8df] px-5 sm:grid-cols-4 lg:px-10">
         <div data-testid="trust-stat-specialties" className="px-3 py-7 text-center sm:py-8">
-          <strong className="block font-heading text-3xl font-extrabold text-[#2d6a4f]">7</strong>
-          <span data-testid="trust-stat-specialties-label" className="mt-1 block text-xs font-semibold text-[#64748b] sm:text-sm">pós-graduações</span>
+          <strong className="block font-heading text-3xl font-extrabold text-[#2d6a4f]">5</strong>
+          <span data-testid="trust-stat-specialties-label" className="mt-1 block text-xs font-semibold text-[#64748b] sm:text-sm">pós-graduações (+6 em andamento)</span>
         </div>
         <div data-testid="trust-stat-experience" className="border-y border-[#dce8df] px-3 py-7 text-center sm:border-y-0 sm:py-8">
           <strong className="block font-heading text-3xl font-extrabold text-[#2d6a4f]">Desde 2019</strong>
@@ -328,12 +343,12 @@ function SpecialtiesSection(): ReactElement {
           </div>
           <p data-testid="specialties-description" className="max-w-sm text-base leading-relaxed text-[#64748b]">Uma base sólida para transformar movimento em desenvolvimento, com responsabilidade e sensibilidade.</p>
         </div>
-        <div data-testid="specialties-grid" className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+        <div data-testid="specialties-grid" className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {specialties.map((specialty, index) => (
             <article
               key={specialty.number}
               data-testid={`specialty-card-${index}`}
-              className={cn("group relative overflow-hidden rounded-[26px] border border-white/80 p-6 shadow-[0_18px_35px_-28px_rgba(30,41,59,0.6)] transition-transform duration-200 hover:-translate-y-1.5 lg:col-span-2", index === 0 && "lg:col-span-3", index === 3 && "lg:col-span-3", `card-${specialty.tone}`)}
+              className={cn("group relative overflow-hidden rounded-[26px] border border-white/80 p-6 shadow-[0_18px_35px_-28px_rgba(30,41,59,0.6)] transition-transform duration-200 hover:-translate-y-1.5", `card-${specialty.tone}`)}
             >
               <span data-testid={`specialty-number-${index}`} className="font-mono text-xs font-bold tracking-[0.16em] opacity-60">{specialty.number}</span>
               <h3 data-testid={`specialty-title-${index}`} className="mt-12 max-w-[240px] font-heading text-xl font-bold leading-tight tracking-[-0.03em] text-[#1e293b]">{specialty.title}</h3>
@@ -349,7 +364,7 @@ function SpecialtiesSection(): ReactElement {
               <CircleDot size={62} strokeWidth={1} className="absolute -bottom-5 -right-5 opacity-10 transition-transform duration-500 group-hover:rotate-45" />
             </article>
           ))}
-          <article data-testid="specialty-mentoring-card" className="relative overflow-hidden rounded-[26px] bg-[#2d6a4f] p-6 text-white shadow-[0_18px_35px_-24px_rgba(45,106,79,0.8)] lg:col-span-2">
+          <article data-testid="specialty-mentoring-card" className="relative overflow-hidden rounded-[26px] bg-[#2d6a4f] p-6 text-white shadow-[0_18px_35px_-24px_rgba(45,106,79,0.8)]">
             <Sparkles size={20} className="text-[#ffcf53]" />
             <h3 data-testid="specialty-mentoring-title" className="mt-10 max-w-[210px] font-heading text-xl font-bold leading-tight tracking-[-0.03em]">E muito mais prática para a vida real.</h3>
             <p data-testid="specialty-mentoring-text" className="mt-3 text-sm leading-relaxed text-white/75">Mentoria, estimulação precoce, TDC e praxia, comunicação alternativa, inclusão e aprendizagem motora.</p>
@@ -360,6 +375,43 @@ function SpecialtiesSection(): ReactElement {
               Ver TDAH e coordenação motora <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </article>
+        </div>
+        <div
+          data-testid="specialties-in-progress"
+          className="mt-10 rounded-[28px] border border-[#dce8df] bg-white/85 p-6 shadow-[0_18px_35px_-28px_rgba(45,106,79,0.45)] sm:p-8"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="inline-flex items-center rounded-full border border-[#d9e8dc] bg-[#eef6ef] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#2d6a4f]">
+                Em andamento
+              </span>
+              <h3 className="mt-3 font-heading text-2xl font-extrabold tracking-[-0.04em] text-[#1e293b]">
+                Formação continuada em andamento
+              </h3>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-[#64748b]">
+              Atualização constante para oferecer um acompanhamento cada vez mais completo.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {inProgressSpecialties.map((course, index) => (
+              <article
+                key={course.title}
+                data-testid={`in-progress-specialty-${index}`}
+                className="flex flex-col justify-between rounded-2xl border border-[#e1ebe3] bg-[#fbfaf7] p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h4 className="font-heading text-sm font-bold leading-snug text-[#1e293b]">
+                    {course.title}
+                  </h4>
+                  <span className="shrink-0 rounded-full bg-[#fff0df] px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-[#a65b3d]">
+                    Cursando
+                  </span>
+                </div>
+                <p className="mt-3 text-xs font-semibold text-[#64748b]">{course.detail}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
