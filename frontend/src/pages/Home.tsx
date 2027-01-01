@@ -27,12 +27,19 @@ import {
   whatsappDisplayPhone,
   whatsappUrl,
 } from "@/lib/whatsapp";
+import {
+  DEFAULT_GOOGLE_RATING,
+  DEFAULT_GOOGLE_REVIEWS_TOTAL,
+  SERVICE_LINKS,
+  curatedGoogleReviews,
+  googleProfileUrl,
+  instagramUrl,
+  type GoogleReviewItem,
+  type GoogleReviewsState,
+} from "@/lib/siteData";
 
 const heroImage = "/images/hero.webp";
 const aboutImage = "/images/about.webp";
-const instagramUrl: string = "https://www.instagram.com/edmovimento/";
-const googleProfileUrl =
-  "https://www.google.com/maps/place/Psicomotricidade+-+Educa%C3%A7%C3%A3o+do+movimento/data=!4m2!3m1!1s0x0:0x8b07a5f92757dc0e";
 
 const specialties = [
   {
@@ -142,39 +149,8 @@ const faqs = [
   },
 ];
 
-const curatedGoogleReviews: GoogleReviewItem[] = [
-  {
-    author: "Fábio Pilon",
-    rating: 5,
-    text: "Meu filho faz aulas de psicomotricidade e estamos extremamente satisfeitos! O professor é um profissional excepcional, muito atencioso, dedicado e, acima de tudo, sabe lidar com crianças de uma maneira incrível. As atividades são muito bem conduzidas, sempre respeitando o ritmo de cada criança e estimulando o desenvolvimento motor, a coordenação e a confiança de forma leve, divertida e acolhedora.",
-  },
-  {
-    author: "Sabrina Herrschaft",
-    rating: 5,
-    text: "Com certeza o melhor profissional que já conheci, extremamente comprometido e dedicado. Trabalha com amor e isso reflete nos resultados. É notável a evolução minha filha teve na parte de coordenação e equilíbrio. Só temos que agradecer e indicamos de olhos fechados!",
-  },
-  {
-    author: "Helga Ribeiro Guimaraes Netto",
-    rating: 5,
-    text: "O meu filho desenvolveu muito depois que iniciou as atividades com o Tio Pardal. A fala melhorou, a parte motora melhorou e o planejamento motor também vimos grande melhora. Vinícius é alegre, carismático e competente no que faz. Os atendimentos sempre são divertidos e criativos! Só tenho a agradecer.",
-  },
-];
-
 const specialtyHover = { y: -5 };
 const specialtyTransition = { duration: 0.25 };
-
-type GoogleReviewItem = {
-  author: string;
-  rating: number;
-  text: string;
-  relativeTime?: string;
-};
-
-type GoogleReviewsState = {
-  rating: number;
-  total: number;
-  reviews: GoogleReviewItem[];
-};
 
 type ChecklistSectionProps = {
   checklistUrl: string;
@@ -368,6 +344,14 @@ function SpecialtiesSection(): ReactElement {
               <span data-testid={`specialty-number-${index}`} className="font-mono text-xs font-bold tracking-[0.16em] opacity-60">{specialty.number}</span>
               <h3 data-testid={`specialty-title-${index}`} className="mt-12 max-w-[240px] font-heading text-xl font-bold leading-tight tracking-[-0.03em] text-[#1e293b]">{specialty.title}</h3>
               <p data-testid={`specialty-detail-${index}`} className="mt-3 text-sm font-semibold text-[#64748b]">{specialty.detail}</p>
+              {index === 3 ? (
+                <a
+                  href="/psicomotricidade-autismo-tea-jundiai/"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2d6a4f] underline underline-offset-4 transition-colors hover:text-[#1e4e3a]"
+                >
+                  Saiba mais sobre TEA <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              ) : null}
               <CircleDot size={62} strokeWidth={1} className="absolute -bottom-5 -right-5 opacity-10 transition-transform duration-500 group-hover:rotate-45" />
             </motion.article>
           ))}
@@ -375,6 +359,12 @@ function SpecialtiesSection(): ReactElement {
             <Sparkles size={20} className="text-[#ffcf53]" />
             <h3 data-testid="specialty-mentoring-title" className="mt-10 max-w-[210px] font-heading text-xl font-bold leading-tight tracking-[-0.03em]">E muito mais prática para a vida real.</h3>
             <p data-testid="specialty-mentoring-text" className="mt-3 text-sm leading-relaxed text-white/75">Mentoria, estimulação precoce, TDC e praxia, comunicação alternativa, inclusão e aprendizagem motora.</p>
+            <a
+              href="/psicomotricidade-tdah-coordenacao-jundiai/"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#ffcf53] underline underline-offset-4 transition-colors hover:text-white"
+            >
+              Ver TDAH e coordenação motora <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </article>
         </div>
       </div>
@@ -435,6 +425,12 @@ function EvaluationCard(): ReactElement {
           <p data-testid="clinical-step-3-text" className="mt-3 text-sm font-semibold text-white">Devolutiva e próximos passos</p>
         </div>
       </div>
+      <a
+        href="/avaliacao-psicomotora-jundiai/"
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#ffcf53] underline underline-offset-4 transition-colors hover:text-white"
+      >
+        Entenda a Avaliação Psicomotora em detalhes <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
     </div>
   );
 }
@@ -669,6 +665,15 @@ function SiteFooter(): ReactElement {
           <p data-testid="footer-tagline" className="mt-1 text-xs">A vida em movimento.</p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {SERVICE_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-xs underline underline-offset-4 transition-colors duration-300 hover:text-white"
+            >
+              {link.shortLabel}
+            </a>
+          ))}
           <p data-testid="footer-registration" className="text-xs">Vinicius Corrêa Tafarelo · CREF 091220-G/SP</p>
           <a data-testid="footer-privacy-link" href="/privacidade/" className="text-xs underline underline-offset-4 transition-colors duration-300 hover:text-white">Política de privacidade</a>
           {instagramUrl ? (
@@ -709,8 +714,8 @@ function FloatingWhatsapp(): ReactElement | null {
 export default function Home(): ReactElement {
   const [selectedSigns, setSelectedSigns] = useState<string[]>([]);
   const [googleReviews, setGoogleReviews] = useState<GoogleReviewsState>({
-    rating: 5.0,
-    total: 79,
+    rating: DEFAULT_GOOGLE_RATING,
+    total: DEFAULT_GOOGLE_REVIEWS_TOTAL,
     reviews: curatedGoogleReviews,
   });
 
@@ -730,8 +735,8 @@ export default function Home(): ReactElement {
               )
             : [];
           setGoogleReviews({
-            rating: data.rating ?? 5.0,
-            total: Math.max(data.total, 79),
+            rating: data.rating ?? DEFAULT_GOOGLE_RATING,
+            total: Math.max(data.total, DEFAULT_GOOGLE_REVIEWS_TOTAL),
             reviews: validReviews.length > 0 ? validReviews : curatedGoogleReviews,
           });
         }

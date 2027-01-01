@@ -16,6 +16,21 @@
       "source": "/privacidade",
       "destination": "/privacidade/",
       "permanent": true
+    },
+    {
+      "source": "/psicomotricidade-autismo-tea-jundiai",
+      "destination": "/psicomotricidade-autismo-tea-jundiai/",
+      "permanent": true
+    },
+    {
+      "source": "/avaliacao-psicomotora-jundiai",
+      "destination": "/avaliacao-psicomotora-jundiai/",
+      "permanent": true
+    },
+    {
+      "source": "/psicomotricidade-tdah-coordenacao-jundiai",
+      "destination": "/psicomotricidade-tdah-coordenacao-jundiai/",
+      "permanent": true
     }
   ],
   "headers": [
