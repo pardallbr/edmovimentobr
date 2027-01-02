@@ -720,7 +720,6 @@ function SiteFooter(): ReactElement {
               {link.shortLabel}
             </a>
           ))}
-          <p data-testid="footer-registration" className="text-xs">Vinicius Corrêa Tafarelo · CREF 091220-G/SP</p>
           <a data-testid="footer-privacy-link" href="/privacidade/" className="text-xs underline underline-offset-4 transition-colors duration-300 hover:text-white">Política de privacidade</a>
           {instagramUrl ? (
             <a data-testid="footer-instagram-link" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram EdMovimento" className="inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs transition-colors duration-300 hover:bg-white/10 hover:text-white">

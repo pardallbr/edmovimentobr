@@ -412,7 +412,6 @@ export default function ServicePageLayout({
                 {link.shortLabel}
               </a>
             ))}
-            <p className="text-xs">Vinicius Corrêa Tafarelo · CREF 091220-G/SP</p>
             <a
               href="/privacidade/"
               className="text-xs underline underline-offset-4 transition-colors duration-300 hover:text-white"
